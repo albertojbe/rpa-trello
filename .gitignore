@@ -1,0 +1,16 @@
+# Dependências e ambientes (não fazem parte da entrega)
+trelloapp/node_modules/
+trelloapp/cli/node_modules/
+trelloapp/.git/
+robo/.venv/
+
+# Artefatos de execução do Python/Node
+**/__pycache__/
+*.pyc
+trelloapp/coverage/
+trelloapp/dist/
+trelloapp/playwright-report/
+trelloapp/test-results/
+
+# Configuração local do app (gerada por cp .env_example .env)
+trelloapp/.env

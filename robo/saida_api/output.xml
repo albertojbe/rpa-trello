@@ -1,0 +1,648 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.11.18 on linux)" generated="2026-12-08T17:06:40.833036" rpa="true" schemaversion="5">
+<suite id="s1" name="Tarefas Api" source="/home/alberto/Documentos/Code/IFAL/rpa-trello/robo/tarefas_api.robot">
+<test id="s1-t1" name="Exportar tarefas pela API" line="18">
+<kw name="Coletar tarefas pela API">
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.049598" level="INFO">&amp;{headers} = { Accept=application/json }</msg>
+<var>&amp;{headers}</var>
+<arg>Accept=application/json</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.049257" elapsed="0.000372"/>
+</kw>
+<kw name="Create Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.049906" level="INFO">Creating Session using : alias=trello_api, url=http://localhost:3000, headers={'Accept': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=False,                     debug=0 </msg>
+<arg>trello_api</arg>
+<arg>${URL}</arg>
+<arg>headers=${headers}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2026-12-08T17:06:41.049745" elapsed="0.000306"/>
+</kw>
+<kw name="Buscar quadro por nome">
+<kw name="GET On Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.055774" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>trello_api</arg>
+<arg>url=/api/boards?name=${nome}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.050465" elapsed="0.005342"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.056299" level="INFO">@{boards} = [ {'name': 'Projeto RPA', 'user': 0, 'starred': False, 'created': '2026-12-08', 'id': 1} ]</msg>
+<var>@{boards}</var>
+<arg>${resposta.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.055930" elapsed="0.000390"/>
+</kw>
+<if>
+<branch type="IF" condition="not ${boards}">
+<kw name="Fail" owner="BuiltIn">
+<arg>Quadro "${nome}" não encontrado pela API em ${URL}.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T17:06:41.056565" elapsed="0.000017"/>
+</kw>
+<status status="NOT RUN" start="2026-12-08T17:06:41.056393" elapsed="0.000214"/>
+</branch>
+<status status="PASS" start="2026-12-08T17:06:41.056369" elapsed="0.000257"/>
+</if>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.057089" level="INFO">${nome_encontrado} = Projeto RPA</msg>
+<var>${nome_encontrado}</var>
+<arg>${board}[name]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.056875" elapsed="0.000234"/>
+</kw>
+<if>
+<branch type="IF" condition="'${nome_encontrado}' == '${nome}'">
+<return>
+<value>${board}</value>
+<status status="PASS" start="2026-12-08T17:06:41.057248" elapsed="0.000030"/>
+</return>
+<status status="PASS" start="2026-12-08T17:06:41.057159" elapsed="0.000144"/>
+</branch>
+<status status="PASS" start="2026-12-08T17:06:41.057147" elapsed="0.000172"/>
+</if>
+<var name="${board}">{'name': 'Projeto RPA', 'user': 0, 'starred': False, 'created': '2026-12-08', 'id': 1}</var>
+<status status="PASS" start="2026-12-08T17:06:41.056797" elapsed="0.000540"/>
+</iter>
+<var>${board}</var>
+<value>@{boards}</value>
+<status status="PASS" start="2026-12-08T17:06:41.056662" elapsed="0.000697"/>
+</for>
+<kw name="Fail" owner="BuiltIn">
+<arg>Quadro "${nome}" não encontrado pela API em ${URL}.</arg>
+<doc>Fails the test or task with the given message and optionally alters its tags.</doc>
+<status status="NOT RUN" start="2026-12-08T17:06:41.057441" elapsed="0.000013"/>
+</kw>
+<msg time="2026-12-08T17:06:41.057554" level="INFO">${board} = {'name': 'Projeto RPA', 'user': 0, 'starred': False, 'created': '2026-12-08', 'id': 1}</msg>
+<var>${board}</var>
+<arg>${nome}</arg>
+<status status="PASS" start="2026-12-08T17:06:41.050236" elapsed="0.007337"/>
+</kw>
+<kw name="Get Current Date" owner="DateTime">
+<msg time="2026-12-08T17:06:41.057838" level="INFO">${extraido} = 2026-12-08 17:06:41</msg>
+<var>${extraido}</var>
+<arg>result_format=%Y-%m-%d %H:%M:%S</arg>
+<doc>Returns current local or UTC time with an optional increment.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.057666" elapsed="0.000189"/>
+</kw>
+<kw name="Create Table" owner="RPA.Tables">
+<msg time="2026-12-08T17:06:41.058144" level="INFO">Created table: Table(columns=['Lista', 'Tarefa', 'Prazo', 'Status', 'Descrição', 'Extraído em'], rows=0)</msg>
+<msg time="2026-12-08T17:06:41.058248" level="INFO">${tabela} = Table(columns=['Lista', 'Tarefa', 'Prazo', 'Status', 'Descrição', 'Extraído em'], rows=0)</msg>
+<var>${tabela}</var>
+<arg>columns=${COLUNAS}</arg>
+<doc>Create Table object from data.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.057931" elapsed="0.000335"/>
+</kw>
+<kw name="GET On Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.064013" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>trello_api</arg>
+<arg>url=/api/lists?boardId=${board}[id]</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.058342" elapsed="0.005698"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.064478" level="INFO">@{listas} = [ {'boardId': 1, 'name': 'A fazer', 'order': 0, 'created': '2026-12-08', 'id': 1} | {'boardId': 1, 'name': 'Fazendo', 'order': 1, 'created': '2026-12-08', 'id': 2} | {'boardId': 1, 'name': 'Feito', 'o...</msg>
+<var>@{listas}</var>
+<arg>${resposta.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.064162" elapsed="0.000337"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="GET On Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.071229" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>trello_api</arg>
+<arg>url=/api/cards?listId=${lista}[id]</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.064765" elapsed="0.006507"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.071807" level="INFO">@{cartoes} = [ {'boardId': 1, 'listId': 1, 'name': 'Revisão do relatório', 'description': 'Conferir os número e os gráficos antes da entrega.', 'order': 0, 'created': '2026-12-08', 'deadline': '2026-12-21', 'compl...</msg>
+<var>@{cartoes}</var>
+<arg>${resposta.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.071408" elapsed="0.000425"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.072246" level="INFO">${deadline} = 2026-12-21</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.072062" elapsed="0.000201"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.076099" level="INFO">${prazo} = Dec 21 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.072354" elapsed="0.003775"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.076549" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.076276" elapsed="0.000295"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.077022" level="INFO">${linha} = {'Lista': 'A fazer', 'Tarefa': 'Revisão do relatório', 'Prazo': 'Dec 21 2026', 'Status': 'Pendente', 'Descrição': 'Conferir os número e os gráficos antes da entrega.', 'Extraído em': '2026-12-08 17:06...</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.076671" elapsed="0.000414"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.077169" elapsed="0.000244"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 1, 'name': 'Revisão do relatório', 'description': 'Conferir os número e os gráficos antes da entrega.', 'order': 0, 'created': '2026-12-08', 'deadline': '2026-12-21', 'complet...</var>
+<status status="PASS" start="2026-12-08T17:06:41.071988" elapsed="0.005459"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.077818" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.077637" elapsed="0.000199"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.078401" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.077922" elapsed="0.000507"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.078857" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.078574" elapsed="0.000311"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.079594" level="INFO">${linha} = {'Lista': 'A fazer', 'Tarefa': 'Levantar requisitos', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Entrevistar as áreas envolvidas.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.079036" elapsed="0.000591"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.079763" elapsed="0.000200"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 1, 'name': 'Levantar requisitos', 'description': 'Entrevistar as áreas envolvidas.', 'order': 1, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': False, 'id': 2...</var>
+<status status="PASS" start="2026-12-08T17:06:41.077557" elapsed="0.002445"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.080512" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.080234" elapsed="0.000316"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.081190" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.080698" elapsed="0.000523"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.081706" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.081374" elapsed="0.000358"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.082285" level="INFO">${linha} = {'Lista': 'A fazer', 'Tarefa': 'Documentar o processo', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Escrever o passo a passo do fluxo de exportação.', 'Extraído em': '2026-12-08 17:06:...</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.081866" elapsed="0.000444"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.082413" elapsed="0.000155"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 1, 'name': 'Documentar o processo', 'description': 'Escrever o passo a passo do fluxo de exportação.', 'order': 2, 'created': '2026-12-08', 'deadline': '2026-12-11', 'complete...</var>
+<status status="PASS" start="2026-12-08T17:06:41.080126" elapsed="0.002471"/>
+</iter>
+<var>${cartao}</var>
+<value>@{cartoes}</value>
+<status status="PASS" start="2026-12-08T17:06:41.071881" elapsed="0.010745"/>
+</for>
+<var name="${lista}">{'boardId': 1, 'name': 'A fazer', 'order': 0, 'created': '2026-12-08', 'id': 1}</var>
+<status status="PASS" start="2026-12-08T17:06:41.064677" elapsed="0.017980"/>
+</iter>
+<iter>
+<kw name="GET On Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.089433" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>trello_api</arg>
+<arg>url=/api/cards?listId=${lista}[id]</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.082857" elapsed="0.006607"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.089964" level="INFO">@{cartoes} = [ {'boardId': 1, 'listId': 2, 'name': 'Modelar o banco', 'description': 'Diagrama entidade-relacionamento das tabelas.', 'order': 3, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': Fal...</msg>
+<var>@{cartoes}</var>
+<arg>${resposta.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.089600" elapsed="0.000386"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.090390" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.090212" elapsed="0.000195"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.090852" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.090502" elapsed="0.000369"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.091158" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.090968" elapsed="0.000207"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.091646" level="INFO">${linha} = {'Lista': 'Fazendo', 'Tarefa': 'Modelar o banco', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Diagrama entidade-relacionamento das tabelas.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.091266" elapsed="0.000400"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.091744" elapsed="0.000129"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 2, 'name': 'Modelar o banco', 'description': 'Diagrama entidade-relacionamento das tabelas.', 'order': 3, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': False...</var>
+<status status="PASS" start="2026-12-08T17:06:41.090143" elapsed="0.001753"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.092193" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.092029" elapsed="0.000180"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.092574" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.092288" elapsed="0.000304"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.092848" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.092677" elapsed="0.000187"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.093245" level="INFO">${linha} = {'Lista': 'Fazendo', 'Tarefa': 'Configurar o ambiente', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Instalar Node.js, Python e o RPA Framework.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.092951" elapsed="0.000312"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.093338" elapsed="0.000106"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 2, 'name': 'Configurar o ambiente', 'description': 'Instalar Node.js, Python e o RPA Framework.', 'order': 4, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': F...</var>
+<status status="PASS" start="2026-12-08T17:06:41.091966" elapsed="0.001500"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.093765" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.093603" elapsed="0.000178"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.094140" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.093860" elapsed="0.000299"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.094417" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.094244" elapsed="0.000190"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.094827" level="INFO">${linha} = {'Lista': 'Fazendo', 'Tarefa': 'Revisar a interface', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Ajustar os textos e os rótulos dos campos.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.094521" elapsed="0.000324"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.094920" elapsed="0.000107"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 2, 'name': 'Revisar a interface', 'description': 'Ajustar os textos e os rótulos dos campos.', 'order': 5, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': Fals...</var>
+<status status="PASS" start="2026-12-08T17:06:41.093539" elapsed="0.001509"/>
+</iter>
+<var>${cartao}</var>
+<value>@{cartoes}</value>
+<status status="PASS" start="2026-12-08T17:06:41.090029" elapsed="0.005040"/>
+</for>
+<var name="${lista}">{'boardId': 1, 'name': 'Fazendo', 'order': 1, 'created': '2026-12-08', 'id': 2}</var>
+<status status="PASS" start="2026-12-08T17:06:41.082778" elapsed="0.012314"/>
+</iter>
+<iter>
+<kw name="GET On Session" owner="RPA.HTTP">
+<msg time="2026-12-08T17:06:41.101923" level="INFO">${resposta} = &lt;Response [200]&gt;</msg>
+<var>${resposta}</var>
+<arg>trello_api</arg>
+<arg>url=/api/cards?listId=${lista}[id]</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.095236" elapsed="0.006721"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.102392" level="INFO">@{cartoes} = [ {'boardId': 1, 'listId': 3, 'name': 'Criar o repositório', 'description': 'Repositório inicial com o código do projeto.', 'order': 6, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': ...</msg>
+<var>@{cartoes}</var>
+<arg>${resposta.json()}</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.102073" elapsed="0.000340"/>
+</kw>
+<for flavor="IN">
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.102812" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.102635" elapsed="0.000195"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.103232" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.102917" elapsed="0.000334"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.103530" level="INFO">${status} = Concluída</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.103343" elapsed="0.000212"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.104016" level="INFO">${linha} = {'Lista': 'Feito', 'Tarefa': 'Criar o repositório', 'Prazo': 'Dec 11 2026', 'Status': 'Concluída', 'Descrição': 'Repositório inicial com o código do projeto.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.103692" elapsed="0.000344"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.104114" elapsed="0.000134"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 3, 'name': 'Criar o repositório', 'description': 'Repositório inicial com o código do projeto.', 'order': 6, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': Tr...</var>
+<status status="PASS" start="2026-12-08T17:06:41.102568" elapsed="0.001704"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.104589" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.104410" elapsed="0.000197"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.104971" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.104689" elapsed="0.000301"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.105262" level="INFO">${status} = Concluída</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.105076" elapsed="0.000203"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.105669" level="INFO">${linha} = {'Lista': 'Feito', 'Tarefa': 'Instalar as dependências', 'Prazo': 'Dec 11 2026', 'Status': 'Concluída', 'Descrição': 'npm install e pip install rpaframework.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.105366" elapsed="0.000321"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.105762" elapsed="0.000116"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 3, 'name': 'Instalar as dependências', 'description': 'npm install e pip install rpaframework.', 'order': 7, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': Tr...</var>
+<status status="PASS" start="2026-12-08T17:06:41.104347" elapsed="0.001553"/>
+</iter>
+<iter>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.106214" level="INFO">${deadline} = 2026-12-11</msg>
+<var>${deadline}</var>
+<arg>${cartao}[deadline]</arg>
+<doc>Returns the given values which can then be assigned to a variable.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.106029" elapsed="0.000202"/>
+</kw>
+<kw name="Evaluate" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.106602" level="INFO">${prazo} = Dec 11 2026</msg>
+<var>${prazo}</var>
+<arg>datetime.datetime.strptime($deadline, '%Y-%m-%d').strftime('%b %d %Y')</arg>
+<arg>modules=datetime</arg>
+<doc>Evaluates the given expression in Python and returns the result.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.106317" elapsed="0.000302"/>
+</kw>
+<kw name="Set Variable If" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.106875" level="INFO">${status} = Pendente</msg>
+<var>${status}</var>
+<arg>${cartao}[completed]</arg>
+<arg>Concluída</arg>
+<arg>Pendente</arg>
+<doc>Sets variable based on the given condition.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.106705" elapsed="0.000186"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2026-12-08T17:06:41.107289" level="INFO">${linha} = {'Lista': 'Feito', 'Tarefa': 'Validar o protótipo', 'Prazo': 'Dec 11 2026', 'Status': 'Pendente', 'Descrição': 'Validar o fluxo completo com o usuário.', 'Extraído em': '2026-12-08 17:06:41'}</msg>
+<var>${linha}</var>
+<arg>Lista=${lista}[name]</arg>
+<arg>Tarefa=${cartao}[name]</arg>
+<arg>Prazo=${prazo}</arg>
+<arg>Status=${status}</arg>
+<arg>Descrição=${cartao}[description]</arg>
+<arg>Extraído em=${extraido}</arg>
+<doc>Creates and returns a dictionary based on the given `items`.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.106978" elapsed="0.000329"/>
+</kw>
+<kw name="Add Table Row" owner="RPA.Tables">
+<arg>${tabela}</arg>
+<arg>${linha}</arg>
+<doc>Append rows to a table.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.107380" elapsed="0.000116"/>
+</kw>
+<var name="${cartao}">{'boardId': 1, 'listId': 3, 'name': 'Validar o protótipo', 'description': 'Validar o fluxo completo com o usuário.', 'order': 8, 'created': '2026-12-08', 'deadline': '2026-12-11', 'completed': False, ...</var>
+<status status="PASS" start="2026-12-08T17:06:41.105968" elapsed="0.001550"/>
+</iter>
+<var>${cartao}</var>
+<value>@{cartoes}</value>
+<status status="PASS" start="2026-12-08T17:06:41.102455" elapsed="0.005095"/>
+</for>
+<var name="${lista}">{'boardId': 1, 'name': 'Feito', 'order': 2, 'created': '2026-12-08', 'id': 3}</var>
+<status status="PASS" start="2026-12-08T17:06:41.095176" elapsed="0.012408"/>
+</iter>
+<var>${lista}</var>
+<value>@{listas}</value>
+<status status="PASS" start="2026-12-08T17:06:41.064548" elapsed="0.043053"/>
+</for>
+<return>
+<value>${tabela}</value>
+<status status="PASS" start="2026-12-08T17:06:41.107629" elapsed="0.000031"/>
+</return>
+<msg time="2026-12-08T17:06:41.107766" level="INFO">${tabela} = Table(columns=['Lista', 'Tarefa', 'Prazo', 'Status', 'Descrição', 'Extraído em'], rows=9)</msg>
+<var>${tabela}</var>
+<arg>${QUADRO}</arg>
+<status status="PASS" start="2026-12-08T17:06:41.048671" elapsed="0.059117"/>
+</kw>
+<kw name="Create Workbook" owner="RPA.Excel.Files">
+<arg>${OUTPUT DIR}${/}tarefas_api.xlsx</arg>
+<arg>sheet_name=Tarefas</arg>
+<doc>Create and open a new Excel workbook.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.107886" elapsed="0.000894"/>
+</kw>
+<kw name="Append Rows To Worksheet" owner="RPA.Excel.Files">
+<arg>${tabela}</arg>
+<arg>header=${TRUE}</arg>
+<doc>Append values to the end of the worksheet.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.108889" elapsed="0.000348"/>
+</kw>
+<kw name="Save Workbook" owner="RPA.Excel.Files">
+<doc>Save the active workbook.</doc>
+<status status="PASS" start="2026-12-08T17:06:41.109323" elapsed="0.003691"/>
+</kw>
+<status status="PASS" start="2026-12-08T17:06:41.048116" elapsed="0.064996"/>
+</test>
+<doc>Desafio extra: versão alternativa que lê os mesmos dados pela API
+do app (json-server), sem abrir navegador. Comparar com tarefas.robot.</doc>
+<status status="PASS" start="2026-12-08T17:06:40.833707" elapsed="0.279685"/>
+</suite>
+<statistics>
+<total>
+<stat pass="1" fail="0" skip="0">All Tasks</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Tarefas Api" id="s1" pass="1" fail="0" skip="0">Tarefas Api</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>

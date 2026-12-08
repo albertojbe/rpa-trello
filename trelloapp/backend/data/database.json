@@ -1,0 +1,136 @@
+{
+  "boards": [
+    {
+      "name": "Projeto RPA",
+      "user": 0,
+      "starred": false,
+      "created": "2026-12-08",
+      "id": 1
+    }
+  ],
+  "cards": [
+    {
+      "boardId": 1,
+      "listId": 1,
+      "name": "Revisão do relatório",
+      "description": "Conferir os número e os gráficos antes da entrega.",
+      "order": 0,
+      "created": "2026-12-08",
+      "deadline": "2026-12-21",
+      "completed": false,
+      "id": 1
+    },
+    {
+      "boardId": 1,
+      "listId": 1,
+      "name": "Levantar requisitos",
+      "description": "Entrevistar as áreas envolvidas.",
+      "order": 1,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 2
+    },
+    {
+      "boardId": 1,
+      "listId": 1,
+      "name": "Documentar o processo",
+      "description": "Escrever o passo a passo do fluxo de exportação.",
+      "order": 2,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 3
+    },
+    {
+      "boardId": 1,
+      "listId": 2,
+      "name": "Modelar o banco",
+      "description": "Diagrama entidade-relacionamento das tabelas.",
+      "order": 3,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 4
+    },
+    {
+      "boardId": 1,
+      "listId": 2,
+      "name": "Configurar o ambiente",
+      "description": "Instalar Node.js, Python e o RPA Framework.",
+      "order": 4,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 5
+    },
+    {
+      "boardId": 1,
+      "listId": 2,
+      "name": "Revisar a interface",
+      "description": "Ajustar os textos e os rótulos dos campos.",
+      "order": 5,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 6
+    },
+    {
+      "boardId": 1,
+      "listId": 3,
+      "name": "Criar o repositório",
+      "description": "Repositório inicial com o código do projeto.",
+      "order": 6,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": true,
+      "id": 7
+    },
+    {
+      "boardId": 1,
+      "listId": 3,
+      "name": "Instalar as dependências",
+      "description": "npm install e pip install rpaframework.",
+      "order": 7,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": true,
+      "id": 8
+    },
+    {
+      "boardId": 1,
+      "listId": 3,
+      "name": "Validar o protótipo",
+      "description": "Validar o fluxo completo com o usuário.",
+      "order": 8,
+      "created": "2026-12-08",
+      "deadline": "2026-12-11",
+      "completed": false,
+      "id": 9
+    }
+  ],
+  "lists": [
+    {
+      "boardId": 1,
+      "name": "A fazer",
+      "order": 0,
+      "created": "2026-12-08",
+      "id": 1
+    },
+    {
+      "boardId": 1,
+      "name": "Fazendo",
+      "order": 1,
+      "created": "2026-12-08",
+      "id": 2
+    },
+    {
+      "boardId": 1,
+      "name": "Feito",
+      "order": 2,
+      "created": "2026-12-08",
+      "id": 3
+    }
+  ],
+  "users": []
+}
