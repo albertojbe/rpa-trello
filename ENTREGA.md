@@ -7,6 +7,8 @@
 
 **Repositório da entrega:** https://github.com/albertojbe/rpa-trello
 
+A página inicial do repositório ([README.md](README.md)) apresenta os entregáveis com links diretos para cada arquivo; este documento é o relatório completo enviado no Classroom.
+
 ## O que foi feito
 
 Foi subido o [Trello app do workshop](https://github.com/filiphric/trelloapp-workshop-app) (React + Vite + json-server), criado o quadro **Projeto RPA** com 3 listas (**A fazer**, **Fazendo**, **Feito**) e 9 cartões, sendo 2 concluídos. Um cartão teve o prazo alterado pela tela de detalhes (de 11/12 para 21/12, exibido como `Dec 20 2026` no navegador em fuso UTC-3).
